@@ -37,6 +37,10 @@ project, the save/publish vocabulary, login, databases, and going live. This
 file owns everything specific to **this stack** — Astro, the FA visual identity,
 the Zephr header, and the file layout below.
 
+## Language
+
+Talk to the journalist in their language. What the app shows its users (headings, buttons, messages) may be in any language, usually Norwegian. Everything technical is in **English**: names of variables, functions, files and routes, comments, tests, commit messages, `README.md`, `BRIEF.md` and `PLAN.md`.
+
 ## Stack — Locked
 
 | Layer        | Choice                                         | Why                                                  |
