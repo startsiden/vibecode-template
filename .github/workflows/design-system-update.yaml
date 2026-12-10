@@ -1,0 +1,91 @@
+name: Design system update
+
+# Once a day, and by hand, it checks for new releases of the Fa Design System and fa-icons. When there is one,
+# scripts/design-system-update.sh puts it in vendor/, and this opens a pull request that merges itself once Check
+# passes, so every new app starts from the newest design. The GitHub App fa-design-system-sync makes two short-lived
+# tokens: one that only reads the design system's repos, one that only writes to this one.
+#
+# Apps made from this template don't run it (the check on the repository): an app's design changes only when its
+# team asks for it.
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: design-system-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'startsiden/vibecode-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: read
+        with:
+          client-id: ${{ secrets.DS_SYNC_CLIENT_ID }}
+          private-key: ${{ secrets.DS_SYNC_PRIVATE_KEY }}
+          repositories: fa-design-system,fa-icons
+          permission-contents: read
+      - uses: actions/create-github-app-token@v3
+        id: write
+        with:
+          client-id: ${{ secrets.DS_SYNC_CLIENT_ID }}
+          private-key: ${{ secrets.DS_SYNC_PRIVATE_KEY }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.write.outputs.token }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Newest releases
+        id: update
+        env:
+          GH_TOKEN: ${{ steps.read.outputs.token }}
+        run: |
+          changes="$(scripts/design-system-update.sh)"
+          if [ -z "$changes" ]; then
+            echo "The design system and the icons are current." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          { echo 'changes<<END'; echo "$changes"; echo END; } >> "$GITHUB_OUTPUT"
+
+      - name: Pull request
+        if: steps.update.outputs.changes != ''
+        env:
+          GH_TOKEN: ${{ steps.write.outputs.token }}
+          CHANGES: ${{ steps.update.outputs.changes }}
+          BOT: ${{ steps.write.outputs.app-slug }}[bot]
+        run: |
+          git config user.name "$BOT"
+          git config user.email "$(gh api "/users/$BOT" --jq .id)+$BOT@users.noreply.github.com"
+          title="Design system update: $(echo "$CHANGES" | paste -sd ';' - | sed 's/;/, /g')"
+          git switch -c design-system-update
+          git add -A
+          git commit -qm "$title"
+          git push -qf origin design-system-update
+          body="New releases, installed from vendor/:
+
+          $(echo "$CHANGES" | sed 's/^/- /')
+
+          What changed: https://github.com/startsiden/fa-design-system/releases and https://github.com/startsiden/fa-icons/releases.
+          Merges itself once Check passes."
+          if [ "$(gh pr view design-system-update --json state -q .state 2> /dev/null)" = OPEN ]; then
+            gh pr edit design-system-update --title "$title" --body "$body"
+          else
+            gh pr create --base main --head design-system-update --title "$title" --body "$body"
+          fi
+          gh pr merge design-system-update --auto --squash \
+            || echo "::warning::Auto-merge is off for this repo; merge the pull request by hand once Check passes."
+          echo "$title" >> "$GITHUB_STEP_SUMMARY"

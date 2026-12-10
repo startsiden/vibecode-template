@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import node from '@astrojs/node';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 // Server-rendered Astro. The standalone Node adapter runs as a plain
@@ -102,4 +103,6 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  // React, for the Fa Design System's components. Without a client: directive they render to plain HTML.
+  integrations: [react()],
 });

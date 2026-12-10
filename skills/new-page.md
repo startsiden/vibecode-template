@@ -30,8 +30,8 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="About" description="What this site is about." showFaChrome={true}>
   <section class="mx-auto max-w-2xl px-6 py-16">
-    <h1 class="mb-4 text-3xl font-semibold text-gray-900">About</h1>
-    <p class="text-gray-600">
+    <h1 class="mb-4 text-display-xs font-semibold text-primary">About</h1>
+    <p class="text-tertiary">
       Your content here.
     </p>
   </section>
@@ -40,7 +40,7 @@ import Base from '../layouts/Base.astro';
 
 Defaults the journalist gets for free:
 - Inter font everywhere.
-- The FA palette as Tailwind utilities (`bg-blue-500`, `text-gray-900`, etc.).
+- The Fa Design System: its components and token classes (`text-primary`, `bg-brand-solid`, …), see `skills/theme.md`.
 - Responsive layout via Tailwind classes.
 
 ---
@@ -50,7 +50,7 @@ Defaults the journalist gets for free:
 Use plain `<a>` tags, **not** any router library:
 
 ```astro
-<a href="/about" class="text-blue-500 hover:underline">About</a>
+<a href="/about" class="text-brand-secondary hover:underline">About</a>
 ```
 
 Full-page navigation is correct here — it keeps the Zephr CDN in the request path, which keeps the FA header up-to-date with login state.
@@ -81,7 +81,7 @@ const { slug } = Astro.params;
 ---
 <Base title={slug} showFaChrome={true}>
   <article class="mx-auto max-w-2xl px-6 py-16">
-    <h1 class="mb-4 text-3xl font-semibold text-gray-900">{slug}</h1>
+    <h1 class="mb-4 text-display-xs font-semibold text-primary">{slug}</h1>
   </article>
 </Base>
 ```

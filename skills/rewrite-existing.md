@@ -33,7 +33,7 @@ If you don't recognize the stack — ask. Don't guess.
 
 Before any edits, summarize in plain words:
 
-> "You have N pages, M images, and one form. I'll move each page into the new template, copy your text exactly, switch the styling to the Finansavisen palette, and keep your images. I won't change what the pages say. Sound good?"
+> "You have N pages, M images, and one form. I'll move each page into the new template, copy your text exactly, switch the styling to the Finansavisen design system, and keep your images. I won't change what the pages say. Sound good?"
 
 Wait for confirmation. Then go page by page.
 
@@ -51,7 +51,7 @@ For each of their pages:
 2. **Wrap in `<Base>`** and copy the content into the slot. Preserve the exact text — do not paraphrase, do not "improve" copy.
 
 3. **Replace styling** as you go:
-   - `style="color: #abcdef"` inline → nearest FA token (`text-blue-500`, etc.)
+   - `style="color: #abcdef"` inline → the design system's token for that role (`text-primary`, `text-brand-secondary`, …); buttons, inputs and the like → its components
    - Custom `<link rel="stylesheet">` → Tailwind utilities
    - Bootstrap classes → equivalent Tailwind
    - Their custom font → `font-sans` (Inter) unless the journalist asks otherwise
@@ -109,6 +109,6 @@ If their app talks to a backend, two paths:
 1. `pnpm dev` — walk the journalist through every page, side-by-side with their old version. Confirm content matches.
 2. `pnpm check` passes.
 3. `pnpm build` succeeds.
-4. Run `skills/theme.md` if they want brand tweaks.
+4. Asked for a different look? `skills/theme.md`: only what the design system has.
 5. Save (`skills/save.md`).
 6. If they're ready, deploy (`skills/deploy.md`).
