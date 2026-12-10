@@ -3,6 +3,8 @@
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
     "target": "es2025",
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
   },
   "include": ["src", ".astro/types.d.ts"],
   "exclude": ["dist", "node_modules"],

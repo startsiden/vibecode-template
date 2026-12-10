@@ -30,14 +30,14 @@ const user = Astro.locals.user;
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
   </head>
-  <body class="min-h-screen bg-white font-sans text-gray-900 antialiased">
+  <body class="min-h-screen">
     {
       user && (
         <div class="fixed right-3 top-3 z-50 hidden items-center gap-2 sm:flex">
-          <div class="inline-flex h-9 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 text-xs text-gray-600 shadow-sm">
+          <div class="inline-flex h-9 items-center gap-2 rounded-full border border-secondary bg-primary px-3 text-xs text-tertiary shadow-xs">
             {/* Empty and decorative, so it is already inaccessible to a screen
                 reader — no aria-hidden needed. */}
-            <span class="size-1.5 shrink-0 rounded-full bg-emerald-500" />
+            <span class="size-1.5 shrink-0 rounded-full bg-success-solid" />
             <span class="sr-only">Logget inn via JournalistBoost som</span>
             <span class="max-w-[14rem] truncate">{user.email}</span>
           </div>
@@ -46,7 +46,7 @@ const user = Astro.locals.user;
           <form method="POST" action="/logout">
             <button
               type="submit"
-              class="inline-flex h-9 items-center rounded-full border border-gray-200 bg-white px-3 text-xs text-gray-600 shadow-sm hover:bg-gray-50 hover:text-gray-900"
+              class="inline-flex h-9 items-center rounded-full border border-secondary bg-primary px-3 text-xs text-tertiary shadow-xs hover:bg-primary_hover hover:text-secondary"
             >
               Logg ut<span class="sr-only"> av JournalistBoost</span>
             </button>

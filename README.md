@@ -7,7 +7,7 @@ The starter is **agent-first**: the canonical instructions live in [`AGENTS.md`]
 ## Stack
 
 - **Astro 5** server-rendered (Node adapter, port 3000)
-- **Tailwind 4** with the Finansavisen palette + Inter
+- **Tailwind 4** with the **Fa Design System** and fa-icons (in `vendor/`, kept current by a daily workflow) + Inter
 - **Zephr-aware** — emits `<!-- ZEPHR_FEATURE … -->` markers; local simulation downloads the real components in dev
 - **Docker** multi-stage build, deploys to the FA app platform (`*.apps.journalistboost.ai`)
 
@@ -56,3 +56,10 @@ Then talk to the agent:
 - Extend `src/lib/zephr.ts` to register new Zephr feature IDs.
 - Adjust the `Dockerfile` if the deploy target changes.
 - The middleware is dev-only (gated by `SIMULATE_ZEPHR`); in production Zephr handles injection at the edge.
+
+## The design system
+
+The Fa Design System and fa-icons are in `vendor/`, the packages attached to their GitHub Releases. The
+**Design system update** workflow checks for new releases every morning and opens a pull request that merges
+itself once Check passes. By hand: Actions → Design system update → Run workflow, or locally
+`GH_TOKEN=$(gh auth token) scripts/design-system-update.sh`. Apps made from the template don't run it.

@@ -1,105 +1,21 @@
-# skills/theme.md — Colors, typography, brand tweaks
+# skills/theme.md — Colours, type and the look of the app
 
-**When to load**: journalist says "change the colors", "make it darker", "different font", "less blue", "I want a red theme", "give it more personality".
+**When to load**: the journalist asks for other colours, a different font, "make it darker", "more personality", or
+any change to how the app looks.
 
-**Goal**: customize the brand surface of one app without drifting the FA visual identity into chaos. Keep changes scoped to `src/styles/globals.css`.
+**The rule:** every Finansavisen app looks the same because its colours, type, spacing, radius and components all come
+from the **Fa Design System** (`vendor/fa-design-system-*.tgz`, imported in `src/styles/globals.css`). Nothing is
+defined per app.
 
----
+- Use the design system's components and its semantic token classes (`text-primary`, `bg-brand-solid`, `text-md`).
+  The `fa-design-system` skill (`.claude/skills/fa-design-system`) lists them, with a page per component.
+- ❌ No hex colours, palette steps (`gray-500`), `dark:` classes, extra fonts or `@theme` blocks in the app.
+- ❌ No other UI library (shadcn, MUI, DaisyUI, Headless UI…) and no hand-made copy of a component the system has.
+- Dark mode is the `.dark-mode` class on `<html>`; the tokens switch on their own.
 
-## The two palettes
+**What the journalist asks for isn't in the system?** Say so plainly ("the design system has no red theme"), build the
+closest thing from what exists, and note it under OPEN QUESTIONS in `BRIEF.md` as "not in the design system: …" so the
+designer can add it. Never add it in the app.
 
-| Layer                | What it is                                              |
-|----------------------|---------------------------------------------------------|
-| **FA brand palette** | The 7 color families from `zephr-components/colors.json`. Pre-wired as Tailwind tokens (`blue-500`, `gray-900`, etc.). Don't change these. |
-| **App accents**      | Custom variables the journalist's app uses for its own personality on top of the FA palette. Add these. |
-
-Never overwrite the FA palette values. The same shade of `blue-500` must stay `#0373E3` across every FA app so the header / footer match the page content.
-
----
-
-## Add a custom accent
-
-Open `src/styles/globals.css`. Inside the existing `@theme { … }` block, add a new variable:
-
-```css
-@theme {
-  /* …existing FA palette… */
-
-  /* Per-app accent — tweak freely */
-  --color-accent-50:  #fff7ed;
-  --color-accent-500: #f59e0b;
-  --color-accent-700: #b45309;
-}
-```
-
-You can now use `bg-accent-500`, `text-accent-700`, etc., everywhere in `.astro` and `.tsx` files. Tailwind 4 picks them up automatically — no config restart needed.
-
-Naming guidance:
-- `--color-accent-*` for one extra brand colour the app uses heavily.
-- `--color-success-*`, `--color-warn-*`, `--color-danger-*` for semantic colors.
-- Always provide at least `-50`, `-500`, `-700` so hover / dark / light variants exist.
-
----
-
-## Pick a color in plain English
-
-The journalist says **"make it more orange"** or **"warmer"** — pick a shade off the FA orange ramp first before inventing one:
-
-```html
-<button class="bg-orange-500 hover:bg-orange-600 text-white …">…</button>
-```
-
-That's the FA orange `#F77222`. If they want richer / darker, go `bg-orange-600`. If they want softer, `bg-orange-50` as a background with `text-orange-800`.
-
-For "I want something specific" with a hex code from a designer, add it as a custom accent (see above) rather than inlining the hex.
-
----
-
-## Typography
-
-The base font is Inter Variable (loaded from `@fontsource-variable/inter`). To use a different font on top — only on request:
-
-```css
-@theme {
-  --font-display: "Playfair Display", Georgia, serif;
-}
-```
-
-```astro
-<h1 class="font-display text-5xl">…</h1>
-```
-
-Install the font: `pnpm add @fontsource/playfair-display`, then `@import "@fontsource/playfair-display"` at the top of `globals.css`.
-
-Hard rule: keep `--font-sans = Inter`. Body copy in anything else looks visually disconnected from finansavisen.no.
-
----
-
-## Dark mode
-
-If the journalist asks for dark mode, propose `class="dark"` toggling on `<html>` and Tailwind's `dark:` variants:
-
-```html
-<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-50">
-```
-
-A tiny script in `Base.astro` toggles the class based on `localStorage` + `prefers-color-scheme`. Ask first — most short-lived journalist apps don't need it and it doubles the styling work.
-
----
-
-## Don'ts
-
-- ❌ Don't change the values of existing `--color-blue-*`, `--color-gray-*`, etc. Those are the FA brand.
-- ❌ Don't add a CSS file outside `src/styles/`. One source of truth.
-- ❌ Don't inline hex colors in components (`bg-[#abcdef]`). Always use a token.
-- ❌ Don't pull in another design system (DaisyUI, shadcn, MUI). The FA tokens are the design system.
-
----
-
-## Verify
-
-```bash
-pnpm dev
-```
-
-The journalist scrolls the page and confirms it looks how they want. If they say "no, more like _that_" and point at another page, screenshot it, sample the hex, drop it into `@theme` as an accent.
+**A newer design system?** New releases reach the templates on their own. In an existing app, `/harness:build` offers
+the update.

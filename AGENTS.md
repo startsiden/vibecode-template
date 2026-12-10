@@ -47,7 +47,7 @@ Talk to the journalist in their language. What the app shows its users (headings
 |--------------|------------------------------------------------|------------------------------------------------------|
 | Framework    | **Astro 7**, `output: 'server'`                | Eliminates the React/Zephr hydration conflict        |
 | Adapter      | **`@astrojs/node`** (standalone)               | Runs as a plain container on the app platform        |
-| Styling      | **Tailwind 4** via `@tailwindcss/vite`         | CSS-config, no JS config drift                       |
+| Styling      | **Tailwind 4** + the **Fa Design System**      | Components and tokens from `vendor/`; nothing per app |
 | Type         | TypeScript everywhere (`.astro` + `.ts`)       | Catches mistakes the journalist can't                |
 | Font         | `@fontsource-variable/inter`                   | FA brand font, self-hosted                           |
 | Runtime      | Node 22 LTS                                    | Same as hegnar-bellsheep-web                         |
@@ -76,24 +76,14 @@ Read existing pages first, then add. Never rename existing files unless the jour
 
 ## Finansavisen Visual Identity
 
-The palette and type are pre-wired in `src/styles/globals.css` as Tailwind 4 `@theme` tokens. Use the utilities directly — never hardcode hex values, never inline color in components.
+The look comes only from the **Fa Design System** (`vendor/fa-design-system-*.tgz`, imported in
+`src/styles/globals.css`): its React components, and its semantic token classes for colour, type and spacing
+(`text-primary`, `text-tertiary`, `bg-secondary`, `bg-brand-solid`, `text-display-sm`). The `fa-design-system`
+skill (`.claude/skills/fa-design-system`) and the index below list them. Use a component in an `.astro` page
+directly; it renders to plain HTML, and needs a `client:` directive only to be interactive (`skills/add-react.md`).
 
-| Token              | Use for                                       |
-|--------------------|-----------------------------------------------|
-| `bg-blue-500` `#0373E3` | Primary brand accent, CTA buttons       |
-| `bg-blue-800` `#012E5B` | Strong headers, dark surfaces            |
-| `text-gray-900` `#151719` | Default body text                     |
-| `text-gray-500` `#67737E` | Secondary text                        |
-| `bg-gray-50` `#F1F2F3` | Neutral surface                          |
-| `bg-red-500` `#CA2B3D` | Errors, negative price moves             |
-| `bg-green-500` `#19BE76` | Success, positive price moves          |
-| `bg-orange-500` `#F77222` | Highlights, callouts                  |
-| `bg-yellow-500` `#FCC727` | Warnings, badges                      |
-| `font-sans` (Inter)  | Everything                                  |
-
-Breakpoint `header:` = 1130px (matches hegnar-web's main-header switch).
-
-For full customization see `skills/theme.md`.
+Never hex values, palette steps (`blue-500`, `gray-900`), `dark:` classes or another UI library. Breakpoint
+`header:` = 1130px (matches hegnar-web's main-header switch). See `skills/theme.md`.
 
 ---
 
@@ -174,7 +164,7 @@ src/
 ├── pages/
 │   └── index.astro            # starter page, edit freely
 └── styles/
-    └── globals.css            # Tailwind 4 + FA palette + Inter
+    └── globals.css            # Tailwind 4 + the Fa Design System + Inter
 ```
 
 Add new pages in `src/pages/`. Astro's file-based routing gives you the URL for free: `src/pages/about.astro` → `/about`.
@@ -326,3 +316,64 @@ If the journalist's request is ambiguous, prefer this priority order:
 5. Be deployable to the FA app platform with no hand-editing of infrastructure.
 
 Conflicts resolve top-down. Never trade #1 for any other goal.
+
+<!-- fa-design-system -->
+## UI: Fa Design System
+
+- Build UI only from Fa Design System components; never hand-write one that exists. Before any UI
+  work, read `.claude/skills/fa-design-system/SKILL.md` (or
+  `node_modules/fa-design-system/skills/fa-design-system/SKILL.md`) and the page of each
+  component you use.
+- Plan first: list the page's sections and the component below that covers each. Anything with no
+  match is "not in the system": say so before building it.
+- Colors, spacing, radius and type: semantic token classes only (`text-primary`, `bg-brand-solid`).
+  No hex, no `gray-500`, no `dark:`. Icons only from `fa-icons`. Never invent a size, variant
+  or token; report what's missing.
+- Content in Norwegian, with Oslo Børs companies and NOK formatting.
+
+### Components
+
+- Button: an action or an action-style link; also `ButtonUtility` (icon-only), `CloseButton`, `SocialButton`, app store buttons. `fa-design-system/components/base/buttons/button`
+- Period selector: chart periods (1D … 10Y) under a chart. `fa-design-system/components/application/period-selector/period-selector`
+- Button group: a row of segmented options, such as Liste / Kort or a currency. `fa-design-system/components/base/button-group/button-group`
+- Dropdown: a menu of commands behind a button. `fa-design-system/components/base/dropdown/dropdown`
+- Input: one line of text; also `InputGroup`, `Label`, `HintText`. `fa-design-system/components/base/input/input`
+- Input variants: `InputDate`, `InputNumber`, `InputFile`, `InputTags`, `PaymentInput`. `fa-design-system/components/base/input/*`
+- Pin input: a verification code. `fa-design-system/components/base/input/pin-input`
+- Textarea: several lines of text. `fa-design-system/components/base/textarea/textarea`
+- Select: `Select`, `Select.ComboBox`, `MultiSelect`, `TagSelect`, `NativeSelect`. `fa-design-system/components/base/select/select`
+- Date picker: `DatePicker`, `DateRangePicker`. `fa-design-system/components/application/date-picker/date-picker`
+- Slider: a value or range on a track. `fa-design-system/components/base/slider/slider`
+- File upload: drop zone and file list, `FileTrigger`. `fa-design-system/components/application/file-upload/file-upload-base`
+- Form: `Form`, `HookForm`, `FormField` (react-hook-form). `fa-design-system/components/base/form/form`
+- Checkbox `fa-design-system/components/base/checkbox/checkbox`
+- Radio: `RadioGroup` / `RadioButton`, `RadioCardGroup` / `RadioCard`. `fa-design-system/components/base/radio-buttons/radio-buttons`
+- Toggle: a setting that applies at once. `fa-design-system/components/base/toggle/toggle`
+- Tags: removable or selectable labels. `fa-design-system/components/base/tags/tags`
+- Num: every figure (price, value, change, count), Norwegian format; `live` figures colour their changed digits for a moment when a market feed updates them. `fa-design-system/components/base/num/num`
+- Badge: a short status or label; `BadgeWithDot`, `BadgeWithIcon`, `BadgeGroup`. `fa-design-system/components/base/badges/badges`
+- Avatar: `Avatar`, `AvatarLabelGroup`, `AvatarProfilePhoto`. `fa-design-system/components/base/avatar/avatar`
+- Featured icon: an icon on a tinted shape for emphasis. `fa-design-system/components/foundations/featured-icon/featured-icon`
+- Card header: the title row of every card, with supporting text and up to three actions. `fa-design-system/components/application/card-header/card-header`
+- Card footer: one "Se alle" link at the bottom of a card. `fa-design-system/components/application/card-footer/card-footer`
+- Tooltip: a short label on hover and focus. `fa-design-system/components/base/tooltip/tooltip`
+- Progress: bars and circles. `fa-design-system/components/base/progress-indicators/progress-indicators`
+- Rating: `RatingStars`, `RatingBadge`. `fa-design-system/components/foundations/rating-stars`
+- Table: rows of data to scan and sort. `fa-design-system/components/application/table/table`
+- Charts: line, bar, pie, radar, gauges (Recharts). `fa-design-system/components/application/charts/charts-base`
+- Carousel: a row of slides. `fa-design-system/components/application/carousel/carousel-base`
+- Flags and logos: `Flag`, publication logos from `fa-icons`.
+- Dot and play button: `Dot` for the dot slots of badge, tag, select and button group; `PlayButtonIcon` over a video poster. `fa-design-system/components/foundations/dot-icon`
+- Shared assets: marketing and onboarding decoration (`BackgroundPattern`, `Illustration`, `QRCode`, `IPhoneMockup`, `SectionDivider`); not for data pages. `fa-design-system/components/shared-assets/*`
+- Alert: an in-page message that stays. `fa-design-system/components/application/alerts/alert`
+- Notification: a toast via `notify()`. `fa-design-system/components/application/notifications/notification`
+- Empty state: `EmptyState`, `ErrorState`. `fa-design-system/components/application/empty-state/empty-state`
+- Loading indicator: a standalone spinner. `fa-design-system/components/application/loading-indicator/loading-indicator`
+- Modal: `Modal` with `ModalHeader` / `ModalBody` / `ModalFooter`. `fa-design-system/components/application/modals/modal`
+- Prompt modal: `PromptModal` with `PromptModalHeader` / `PromptModalActions`. `fa-design-system/components/application/prompt-modal/prompt-modal`
+- Slideout menu: a side panel. `fa-design-system/components/application/slideout-menus/slideout-menu`
+- Tabs `fa-design-system/components/application/tabs/tabs`
+- Pagination `fa-design-system/components/application/pagination/pagination`
+- Breadcrumbs `fa-design-system/components/application/breadcrumbs/breadcrumbs`
+- App navigation: sidebar and header navigation for app-style (logged-in) screens. `fa-design-system/components/application/app-navigation/*`
+<!-- /fa-design-system -->

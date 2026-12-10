@@ -6,20 +6,10 @@
 
 ---
 
-## Install React support
+## React is already installed
 
-One-time install for the project:
-
-```bash
-pnpm astro add react
-```
-
-Confirm `y` to all prompts. This:
-- Adds `@astrojs/react`, `react`, `react-dom` to `package.json`
-- Updates `astro.config.mjs` to include the React integration
-- Updates `tsconfig.json` for `.tsx` files
-
-Don't hand-edit any of this — let `astro add` own it.
+The template has `@astrojs/react`, because the Fa Design System's components are React. A component without a
+`client:` directive renders to plain HTML; add one only when it must react in the browser.
 
 ---
 
@@ -56,7 +46,7 @@ export default function StockTicker({ symbol }: { symbol: string }) {
     // fetch the price …
   }, [symbol]);
   return (
-    <div class="rounded-lg bg-blue-50 px-4 py-2 text-blue-900">
+    <div className="rounded-lg bg-brand-secondary px-4 py-2 text-brand-secondary">
       {symbol}: {price ?? '—'}
     </div>
   );
@@ -75,7 +65,7 @@ import Dashboard from '../components/Dashboard.tsx';
 ---
 <Base title="Dashboard" showFaChrome={true}>
   <Dashboard client:only="react">
-    <div slot="fallback" class="mx-auto max-w-4xl px-6 py-16 text-gray-500">
+    <div slot="fallback" class="mx-auto max-w-4xl px-6 py-16 text-tertiary">
       Loading dashboard…
     </div>
   </Dashboard>
@@ -138,15 +128,16 @@ Don't reach for Redux, Zustand, Jotai, or Recoil. The journalist's app doesn't n
 
 ## Styling React components
 
-Same Tailwind utilities as Astro:
+Build from the Fa Design System's components first (`Button`, `Input`, `Select`, `Table`…), and style what's
+left with its token classes, as in Astro:
 
 ```tsx
-<button class="rounded-full bg-blue-500 px-4 py-2 text-white hover:bg-blue-600">
-  Buy
-</button>
+import { Button } from 'fa-design-system/components/base/buttons/button';
+
+<Button color="primary" onClick={buy}>Buy</Button>
 ```
 
-The FA palette is available identically. No styled-components, no Emotion.
+No hand-made copies of its components, no palette steps or hex, no styled-components or Emotion.
 
 ---
 
