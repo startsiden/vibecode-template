@@ -29,7 +29,7 @@ jobs:
         with:
           client-id: ${{ secrets.DS_SYNC_CLIENT_ID }}
           private-key: ${{ secrets.DS_SYNC_PRIVATE_KEY }}
-          repositories: fa-design-system,fa-icons
+          repositories: hegnar-fa-design-system,hegnar-fa-icons
           permission-contents: read
       - uses: actions/create-github-app-token@v3
         id: write
@@ -79,7 +79,7 @@ jobs:
 
           $(echo "$CHANGES" | sed 's/^/- /')
 
-          What changed: https://github.com/startsiden/fa-design-system/releases and https://github.com/startsiden/fa-icons/releases.
+          What changed: https://github.com/startsiden/hegnar-fa-design-system/releases and https://github.com/startsiden/hegnar-fa-icons/releases.
           Merges itself once Check passes."
           if [ "$(gh pr view design-system-update --json state -q .state 2> /dev/null)" = OPEN ]; then
             gh pr edit design-system-update --title "$title" --body "$body"

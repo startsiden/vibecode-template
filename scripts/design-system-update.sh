@@ -9,11 +9,11 @@ cd "$(dirname "$0")/.."
 updated=()
 # fa-icons first: the design system needs it as a peer.
 for pkg in fa-icons fa-design-system; do
-  tag="$(gh release view -R "startsiden/$pkg" --json tagName -q .tagName)"
+  tag="$(gh release view -R "startsiden/hegnar-$pkg" --json tagName -q .tagName)"
   file="$pkg-${tag#v}.tgz"
   [ -f "vendor/$file" ] && continue
   old="$(ls vendor/"$pkg"-[0-9]*.tgz 2> /dev/null || true)"
-  gh release download "$tag" -R "startsiden/$pkg" -p "$file" -D vendor
+  gh release download "$tag" -R "startsiden/hegnar-$pkg" -p "$file" -D vendor
   pnpm add "./vendor/$file" > /dev/null
   [ -z "$old" ] || rm $old
   from="$(basename "${old:-none}" .tgz)"
