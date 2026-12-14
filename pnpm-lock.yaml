@@ -30,8 +30,8 @@ importers:
         specifier: ^7.1.6
         version: 7.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)(@types/node@22.20.1)(jiti@2.7.0)(rollup@4.61.1)(yaml@2.9.1)
       fa-design-system:
-        specifier: file:vendor/fa-design-system-0.7.0.tgz
-        version: file:vendor/fa-design-system-0.7.0.tgz(@types/react@19.3.3)(fa-icons@file:vendor/fa-icons-0.4.0.tgz(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.3.3)
+        specifier: file:vendor/fa-design-system-0.8.0.tgz
+        version: file:vendor/fa-design-system-0.8.0.tgz(@types/react@19.3.3)(fa-icons@file:vendor/fa-icons-0.4.0.tgz(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.3.3)
       fa-icons:
         specifier: file:vendor/fa-icons-0.4.0.tgz
         version: file:vendor/fa-icons-0.4.0.tgz(react@19.3.1)
@@ -1543,9 +1543,9 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fa-design-system@file:vendor/fa-design-system-0.7.0.tgz:
-    resolution: {integrity: sha512-M1ZRjaJsbLbss2+mtu+buyf+rnwFtlcSwDJbNb8mmvXcoO+vMtZlFrtmIFHM96FOHPMhaMRHBRdbmLXKnuFjVA==, tarball: file:vendor/fa-design-system-0.7.0.tgz}
-    version: 0.7.0
+  fa-design-system@file:vendor/fa-design-system-0.8.0.tgz:
+    resolution: {integrity: sha512-f4kccuKo1L0jHZ+fcEHt1OmB9J4/LBKX/p5jxCJCGREVEg0IaQEEzWUhzjclnmZyOMlsk2+aha4kRT7iiPLDAw==, tarball: file:vendor/fa-design-system-0.8.0.tgz}
+    version: 0.8.0
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -3720,7 +3720,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fa-design-system@file:vendor/fa-design-system-0.7.0.tgz(@types/react@19.3.3)(fa-icons@file:vendor/fa-icons-0.4.0.tgz(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.3.3):
+  fa-design-system@file:vendor/fa-design-system-0.8.0.tgz(@types/react@19.3.3)(fa-icons@file:vendor/fa-icons-0.4.0.tgz(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)(tailwindcss@4.3.3):
     dependencies:
       '@internationalized/date': 3.12.4
       '@react-aria/utils': 3.34.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
