@@ -18,8 +18,8 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "astro": "^7.1.6",
-    "fa-design-system": "file:vendor/fa-design-system-0.8.0.tgz",
-    "fa-icons": "file:vendor/fa-icons-0.4.0.tgz",
+    "fa-design-system": "file:vendor/fa-design-system-0.11.0.tgz",
+    "fa-icons": "file:vendor/fa-icons-0.6.0.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.3"
